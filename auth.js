@@ -165,6 +165,41 @@ async function updateBookingAdmin(bookingId, { status, price, paymentLink }) {
   await db.collection('bookings').doc(bookingId).update(data);
 }
 
+// =====================================================================
+// MEHMON (RO'YXATDAN O'TMAGAN) BUYURTMALAR — index.html bosh sahifasidagi
+// "Tezkor buyurtma" formasi orqali, login qilmasdan yuborilgan zayavkalar.
+// Bular /bookings emas, alohida /guestBookings to'plamiga yoziladi — shu
+// sababli login qilgan mijozlar buyurtmalari bilan ARALASH bo'lmaydi.
+// =====================================================================
+
+// Login talab qilinmaydi — Firestore qoidalarida ham bu to'plamga yozish
+// ochiq qoldirilgan (xuddi mavjud Google Sheets/Telegram yuborish kabi).
+async function submitGuestBooking(payload) {
+  await db.collection('guestBookings').add({
+    ...payload,
+    price: null,
+    paymentLink: null,
+    status: 'yuborildi',
+    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+  });
+}
+
+// ---------- ADMIN: barcha mehmon buyurtmalarini ko'rish/boshqarish ----------
+async function getAllGuestBookingsAdmin() {
+  const snap = await db.collection('guestBookings')
+    .orderBy('createdAt', 'desc')
+    .get();
+  return snap.docs.map(d => ({ id: d.id, ...d.data() }));
+}
+
+async function updateGuestBookingAdmin(bookingId, { status, price, paymentLink }) {
+  const data = {};
+  if (status !== undefined) data.status = status;
+  if (price !== undefined) data.price = price;
+  if (paymentLink !== undefined) data.paymentLink = paymentLink;
+  await db.collection('guestBookings').doc(bookingId).update(data);
+}
+
 // ---------- ADMIN: qo'shimcha adminlarni boshqarish (faqat SUPER_ADMIN_EMAIL uchun) ----------
 async function listAdmins() {
   const snap = await db.collection('admins').get();
