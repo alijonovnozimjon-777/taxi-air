@@ -2081,6 +2081,13 @@
     qbStatus.textContent = "";
     qbStatus.className = 'qb-status';
 
+    // Admin panelda "Bosh sahifa buyurtmalar tarixi" bo'limida ko'rinishi uchun
+    // Firestore'ga ham yozamiz — bu asosiy (Sheets/Telegram) yuborishga bog'liq
+    // emas va uni to'xtatmaydi, shuning uchun xatolik chiqsa ham jim o'tkazamiz.
+    try {
+      submitGuestBooking(payload).catch(() => {});
+    } catch (e) {}
+
     fetch(SHEET_ENDPOINT_URL, {
       method: 'POST',
       mode: 'no-cors',

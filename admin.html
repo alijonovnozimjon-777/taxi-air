@@ -58,6 +58,7 @@
 
     <div class="cab-tabs">
       <button type="button" class="cab-tab-btn active" data-tab="bookings" data-i18n="admin.tabBookings">Buyurtmalar</button>
+      <button type="button" class="cab-tab-btn" data-tab="guestBookings" data-i18n="admin.tabGuestBookings">Bosh sahifa buyurtmalar tarixi</button>
       <button type="button" class="cab-tab-btn" data-tab="customers" data-i18n="admin.tabCustomers">Mijozlar &amp; Bonuslar</button>
       <button type="button" class="cab-tab-btn" data-tab="admins" id="adminsTabBtn" style="display:none;" data-i18n="admin.tabAdmins">Adminlar</button>
     </div>
@@ -104,6 +105,55 @@
             </tr>
           </thead>
           <tbody id="bookingsTbody">
+            <tr><td colspan="13" style="text-align:center; color:var(--muted); padding:30px;" data-i18n="member.loading">Yuklanmoqda...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================= BOSH SAHIFA BUYURTMALAR TARIXI (ro'yxatdan o'tmagan mijozlar) ================= -->
+    <section class="cab-panel" id="panel-guestBookings">
+      <p class="sub" style="margin-bottom:16px;" data-i18n="admin.guestBookingsIntro">Bu yerda taxiairport.uz bosh sahifasidagi "Tezkor buyurtma" formasi orqali, ro'yxatdan o'tmasdan (login qilmasdan) yuborilgan zayavkalar ko'rinadi — shaxsiy kabinet orqali yuborilgan buyurtmalar bilan aralashmasligi uchun alohida.</p>
+      <div class="summary-row" id="guestSummaryRow"></div>
+
+      <div class="filter-bar">
+        <div class="filter-field">
+          <label data-i18n="admin.filterFrom">Sanadan</label>
+          <input type="date" id="guestFilterFrom">
+        </div>
+        <div class="filter-field">
+          <label data-i18n="admin.filterTo">Sanagacha</label>
+          <input type="date" id="guestFilterTo">
+        </div>
+        <div class="filter-field" style="flex:1; min-width:240px;">
+          <label data-i18n="admin.filterSearch">Qidirish (hammasi bo'yicha)</label>
+          <input type="text" id="guestSearchInput" data-i18n-placeholder="admin.filterSearchPlaceholder" placeholder="Reys, yo'nalish, manzil, mashina, mijoz, email, telefon...">
+        </div>
+        <button type="button" class="btn btn-outline" id="guestFilterBtn" data-i18n="admin.filterBtn">Filtrlash</button>
+        <button type="button" class="btn btn-outline" id="guestFilterResetBtn" data-i18n="admin.filterReset">Barchasi</button>
+        <button type="button" class="btn btn-gold" id="guestExportExcelBtn" style="margin-left:auto;" data-i18n="admin.exportExcel">⬇ Excelga yuklash</button>
+      </div>
+
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th data-i18n="admin.thSent">Yuborilgan</th>
+              <th data-i18n="admin.thDateTime">Sana / Vaqt</th>
+              <th data-i18n="admin.thFlight">Reys</th>
+              <th data-i18n="admin.thDirection">Yo'nalish</th>
+              <th data-i18n="admin.thAddress">Manzil</th>
+              <th data-i18n="admin.thCar">Mashina</th>
+              <th data-i18n="admin.thClient">Mijoz</th>
+              <th data-i18n="admin.thPhone">Telefon</th>
+              <th data-i18n="admin.thBaggage">Bagaj</th>
+              <th data-i18n="admin.thSign">Taxtacha</th>
+              <th data-i18n="admin.thPrice">Narx (so'm)</th>
+              <th data-i18n="admin.thPaymentLink">To'lov havolasi</th>
+              <th data-i18n="admin.thStatus">Holat</th>
+            </tr>
+          </thead>
+          <tbody id="guestBookingsTbody">
             <tr><td colspan="13" style="text-align:center; color:var(--muted); padding:30px;" data-i18n="member.loading">Yuklanmoqda...</td></tr>
           </tbody>
         </table>
@@ -269,7 +319,9 @@
       "nav.member": "Kabinetim", "nav.logout": "Chiqish",
       "admin.title": "Admin panel", "admin.sub": "Barcha mijozlar buyurtmalari — narx va holatni shu yerdan boshqarasiz.",
       "admin.denied": "Ruxsat yo'q", "admin.deniedText": "Bu sahifa faqat administrator uchun.", "admin.deniedLink": "Kabinetimga qaytish",
-      "admin.tabBookings": "Buyurtmalar", "admin.tabCustomers": "Mijozlar & Bonuslar", "admin.tabAdmins": "Adminlar",
+      "admin.tabBookings": "Buyurtmalar", "admin.tabGuestBookings": "Bosh sahifa buyurtmalar tarixi", "admin.tabCustomers": "Mijozlar & Bonuslar", "admin.tabAdmins": "Adminlar",
+      "admin.guestBookingsIntro": "Bu yerda taxiairport.uz bosh sahifasidagi \"Tezkor buyurtma\" formasi orqali, ro'yxatdan o'tmasdan (login qilmasdan) yuborilgan zayavkalar ko'rinadi — shaxsiy kabinet orqali yuborilgan buyurtmalar bilan aralashmasligi uchun alohida.",
+      "admin.thSign": "Taxtacha", "admin.noGuestBookings": "Hali bosh sahifadan buyurtma yuborilmagan.",
       "admin.filterFrom": "Sanadan", "admin.filterTo": "Sanagacha", "admin.filterSearch": "Qidirish (hammasi bo'yicha)", "admin.filterSearchPlaceholder": "Reys, yo'nalish, manzil, mashina, mijoz, email, telefon...", "admin.filterBtn": "Filtrlash", "admin.filterReset": "Barchasi", "admin.exportExcel": "⬇ Excelga yuklash",
       "admin.thSent": "Yuborilgan", "admin.thDateTime": "Sana / Vaqt", "admin.thFlight": "Reys", "admin.thDirection": "Yo'nalish",
       "admin.thAddress": "Manzil", "admin.thCar": "Mashina", "admin.thClient": "Mijoz", "admin.thEmail": "Email", "admin.thPhone": "Telefon",
@@ -301,7 +353,9 @@
       "nav.member": "My Account", "nav.logout": "Logout",
       "admin.title": "Admin panel", "admin.sub": "All customer bookings — manage price and status right here.",
       "admin.denied": "Access denied", "admin.deniedText": "This page is for administrators only.", "admin.deniedLink": "Back to My Account",
-      "admin.tabBookings": "Bookings", "admin.tabCustomers": "Customers & Bonuses", "admin.tabAdmins": "Admins",
+      "admin.tabBookings": "Bookings", "admin.tabGuestBookings": "Homepage booking history", "admin.tabCustomers": "Customers & Bonuses", "admin.tabAdmins": "Admins",
+      "admin.guestBookingsIntro": "This shows requests sent from the \"Quick booking\" form on the taxiairport.uz homepage without logging in — kept separate so they don't mix with bookings sent from the personal account.",
+      "admin.thSign": "Name sign", "admin.noGuestBookings": "No homepage bookings yet.",
       "admin.filterFrom": "From date", "admin.filterTo": "To date", "admin.filterSearch": "Search (all fields)", "admin.filterSearchPlaceholder": "Flight, direction, address, car, client, email, phone...", "admin.filterBtn": "Filter", "admin.filterReset": "All", "admin.exportExcel": "⬇ Export to Excel",
       "admin.thSent": "Sent", "admin.thDateTime": "Date / Time", "admin.thFlight": "Flight", "admin.thDirection": "Direction",
       "admin.thAddress": "Address", "admin.thCar": "Car", "admin.thClient": "Client", "admin.thEmail": "Email", "admin.thPhone": "Phone",
@@ -333,7 +387,9 @@
       "nav.member": "Hesabım", "nav.logout": "Çıkış",
       "admin.title": "Admin panel", "admin.sub": "Tüm müşteri rezervasyonları — fiyat ve durumu buradan yönetin.",
       "admin.denied": "Erişim yok", "admin.deniedText": "Bu sayfa yalnızca yöneticiler içindir.", "admin.deniedLink": "Hesabıma dön",
-      "admin.tabBookings": "Rezervasyonlar", "admin.tabCustomers": "Müşteriler & Bonuslar", "admin.tabAdmins": "Yöneticiler",
+      "admin.tabBookings": "Rezervasyonlar", "admin.tabGuestBookings": "Ana sayfa rezervasyon geçmişi", "admin.tabCustomers": "Müşteriler & Bonuslar", "admin.tabAdmins": "Yöneticiler",
+      "admin.guestBookingsIntro": "Burada taxiairport.uz ana sayfasındaki \"Hızlı rezervasyon\" formu üzerinden, giriş yapmadan gönderilen talepler görünür — kişisel hesaptan gönderilen rezervasyonlarla karışmaması için ayrı tutulur.",
+      "admin.thSign": "İsim tabelası", "admin.noGuestBookings": "Henüz ana sayfadan rezervasyon gönderilmedi.",
       "admin.filterFrom": "Başlangıç tarihi", "admin.filterTo": "Bitiş tarihi", "admin.filterSearch": "Ara (tüm alanlarda)", "admin.filterSearchPlaceholder": "Uçuş, yön, adres, araç, müşteri, e-posta, telefon...", "admin.filterBtn": "Filtrele", "admin.filterReset": "Hepsi", "admin.exportExcel": "⬇ Excel'e aktar",
       "admin.thSent": "Gönderildi", "admin.thDateTime": "Tarih / Saat", "admin.thFlight": "Uçuş", "admin.thDirection": "Yön",
       "admin.thAddress": "Adres", "admin.thCar": "Araç", "admin.thClient": "Müşteri", "admin.thEmail": "E-posta", "admin.thPhone": "Telefon",
@@ -365,7 +421,9 @@
       "nav.member": "Личный кабинет", "nav.logout": "Выйти",
       "admin.title": "Админ-панель", "admin.sub": "Все заказы клиентов — управляйте ценой и статусом прямо здесь.",
       "admin.denied": "Доступ запрещён", "admin.deniedText": "Эта страница только для администратора.", "admin.deniedLink": "Вернуться в кабинет",
-      "admin.tabBookings": "Заказы", "admin.tabCustomers": "Клиенты и бонусы", "admin.tabAdmins": "Администраторы",
+      "admin.tabBookings": "Заказы", "admin.tabGuestBookings": "История заказов с главной страницы", "admin.tabCustomers": "Клиенты и бонусы", "admin.tabAdmins": "Администраторы",
+      "admin.guestBookingsIntro": "Здесь показаны заявки, отправленные через форму «Быстрый заказ» на главной странице taxiairport.uz без входа в аккаунт — отдельно, чтобы не смешивались с заказами из личного кабинета.",
+      "admin.thSign": "Табличка", "admin.noGuestBookings": "Заказов с главной страницы пока нет.",
       "admin.filterFrom": "С даты", "admin.filterTo": "По дату", "admin.filterSearch": "Поиск (по всем полям)", "admin.filterSearchPlaceholder": "Рейс, направление, адрес, машина, клиент, email, телефон...", "admin.filterBtn": "Фильтр", "admin.filterReset": "Все", "admin.exportExcel": "⬇ Экспорт в Excel",
       "admin.thSent": "Отправлено", "admin.thDateTime": "Дата / Время", "admin.thFlight": "Рейс", "admin.thDirection": "Направление",
       "admin.thAddress": "Адрес", "admin.thCar": "Машина", "admin.thClient": "Клиент", "admin.thEmail": "Email", "admin.thPhone": "Телефон",
@@ -397,7 +455,9 @@
       "nav.member": "حسابي", "nav.logout": "تسجيل الخروج",
       "admin.title": "لوحة الإدارة", "admin.sub": "جميع حجوزات العملاء — أدر السعر والحالة من هنا.",
       "admin.denied": "الوصول مرفوض", "admin.deniedText": "هذه الصفحة مخصصة للمسؤول فقط.", "admin.deniedLink": "العودة إلى حسابي",
-      "admin.tabBookings": "الحجوزات", "admin.tabCustomers": "العملاء والمكافآت", "admin.tabAdmins": "المسؤولون",
+      "admin.tabBookings": "الحجوزات", "admin.tabGuestBookings": "سجل حجوزات الصفحة الرئيسية", "admin.tabCustomers": "العملاء والمكافآت", "admin.tabAdmins": "المسؤولون",
+      "admin.guestBookingsIntro": "هنا تظهر الطلبات المرسلة عبر نموذج \"الحجز السريع\" في الصفحة الرئيسية لموقع taxiairport.uz دون تسجيل الدخول — منفصلة حتى لا تختلط بالحجوزات المرسلة من الحساب الشخصي.",
+      "admin.thSign": "لافتة الاسم", "admin.noGuestBookings": "لا توجد حجوزات من الصفحة الرئيسية بعد.",
       "admin.filterFrom": "من تاريخ", "admin.filterTo": "إلى تاريخ", "admin.filterSearch": "بحث (في كل الحقول)", "admin.filterSearchPlaceholder": "الرحلة، الاتجاه، العنوان، السيارة، العميل، البريد الإلكتروني، الهاتف...", "admin.filterBtn": "تصفية", "admin.filterReset": "الكل", "admin.exportExcel": "⬇ تصدير إلى Excel",
       "admin.thSent": "تم الإرسال", "admin.thDateTime": "التاريخ / الوقت", "admin.thFlight": "الرحلة", "admin.thDirection": "الاتجاه",
       "admin.thAddress": "العنوان", "admin.thCar": "السيارة", "admin.thClient": "العميل", "admin.thEmail": "البريد الإلكتروني", "admin.thPhone": "الهاتف",
@@ -457,6 +517,9 @@
   let currentUserIsSuperAdmin = false;
   let allBookingsCache = [];
   let currentFilteredBookings = [];
+  let allGuestBookingsCache = [];
+  let currentFilteredGuestBookings = [];
+  let guestBookingsLoaded = false;
   let allUsersCache = [];
   let allBonusLogsCache = [];
   let allAdminsCache = [];
@@ -490,6 +553,7 @@
       document.querySelectorAll('.cab-panel').forEach(p => p.classList.remove('active'));
       btn.classList.add('active');
       document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+      if (btn.dataset.tab === 'guestBookings' && !guestBookingsLoaded) loadGuestBookings();
       if (btn.dataset.tab === 'customers' && allUsersCache.length === 0) loadCustomers();
       if (btn.dataset.tab === 'admins' && currentUserIsSuperAdmin && allAdminsCache.length === 0) loadAdmins();
     });
@@ -656,6 +720,162 @@
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, 'Buyurtmalar');
     XLSX.writeFile(wb, 'taxiairport-buyurtmalar.xlsx');
+  });
+
+  // ================= BOSH SAHIFA BUYURTMALAR TARIXI (ro'yxatdan o'tmagan mijozlar) =================
+  async function loadGuestBookings() {
+    const tbody = document.getElementById('guestBookingsTbody');
+    try {
+      allGuestBookingsCache = await getAllGuestBookingsAdmin();
+      guestBookingsLoaded = true;
+      renderGuestBookingsTable(allGuestBookingsCache);
+    } catch (err) {
+      tbody.innerHTML = '<tr><td colspan="13" style="text-align:center; color:var(--danger); padding:30px;">' + T.t('admin.loadError') + err.message + '</td></tr>';
+    }
+  }
+
+  function applyGuestDateFilter(list) {
+    const fromVal = document.getElementById('guestFilterFrom').value;
+    const toVal = document.getElementById('guestFilterTo').value;
+    if (!fromVal && !toVal) return list;
+    const fromDate = fromVal ? new Date(fromVal + 'T00:00:00') : null;
+    const toDate = toVal ? new Date(toVal + 'T23:59:59') : null;
+    return list.filter(b => {
+      const d = parseUzDate(b.date);
+      if (!d) return false;
+      if (fromDate && d < fromDate) return false;
+      if (toDate && d > toDate) return false;
+      return true;
+    });
+  }
+
+  function applyGuestSearchFilter(list) {
+    const q = document.getElementById('guestSearchInput').value.trim().toLowerCase();
+    if (!q) return list;
+    return list.filter(b => {
+      const haystack = [
+        b.date, b.time, b.flight, b.direction, b.address, b.car, b.name, b.phone
+      ].map(v => (v == null ? '' : String(v)).toLowerCase()).join(' | ');
+      return haystack.includes(q);
+    });
+  }
+
+  function applyGuestFilters(list) {
+    return applyGuestSearchFilter(applyGuestDateFilter(list));
+  }
+
+  document.getElementById('guestFilterBtn').addEventListener('click', () => {
+    renderGuestBookingsTable(applyGuestFilters(allGuestBookingsCache));
+  });
+  document.getElementById('guestFilterResetBtn').addEventListener('click', () => {
+    document.getElementById('guestFilterFrom').value = '';
+    document.getElementById('guestFilterTo').value = '';
+    document.getElementById('guestSearchInput').value = '';
+    renderGuestBookingsTable(allGuestBookingsCache);
+  });
+  document.getElementById('guestSearchInput').addEventListener('input', () => {
+    renderGuestBookingsTable(applyGuestFilters(allGuestBookingsCache));
+  });
+
+  function renderGuestBookingsTable(bookings) {
+    currentFilteredGuestBookings = bookings;
+    const tbody = document.getElementById('guestBookingsTbody');
+
+    const total = bookings.length;
+    const pending = bookings.filter(b => b.status === 'yuborildi').length;
+    const done = bookings.filter(b => b.status === 'bajarildi').length;
+    const revenue = bookings.reduce((sum, b) => sum + (Number(b.price) || 0), 0);
+    document.getElementById('guestSummaryRow').innerHTML = `
+      <div class="summary-pill"><b>${total}</b><span>${T.t('admin.summaryTotal')}</span></div>
+      <div class="summary-pill"><b>${pending}</b><span>${T.t('admin.summaryPending')}</span></div>
+      <div class="summary-pill"><b>${done}</b><span>${T.t('admin.summaryDone')}</span></div>
+      <div class="summary-pill"><b>${revenue.toLocaleString('ru-RU')}${T.t('member.somSuffix')}</b><span>${T.t('admin.summaryRevenue')}</span></div>
+    `;
+
+    if (bookings.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="13" style="text-align:center; color:var(--muted); padding:30px;">' + T.t('admin.noGuestBookings') + '</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = bookings.map(b => {
+      const dt = b.createdAt && b.createdAt.toDate ? b.createdAt.toDate().toLocaleString('uz-UZ') : '';
+      const statusOptionsHtml = statusOptions().map(o =>
+        `<option value="${o.value}" ${b.status === o.value ? 'selected' : ''}>${o.label}</option>`
+      ).join('');
+      return `<tr data-id="${b.id}">
+        <td>${dt}</td>
+        <td>${escapeHtml(b.date)} ${escapeHtml(b.time)}</td>
+        <td>${escapeHtml(b.flight) || '—'}</td>
+        <td>${escapeHtml(b.direction)}</td>
+        <td>${escapeHtml(b.address)}</td>
+        <td>${escapeHtml(b.car)}</td>
+        <td>${escapeHtml(b.name)}</td>
+        <td>${escapeHtml(b.phone)}</td>
+        <td>${escapeHtml(b.baggage)}</td>
+        <td>${escapeHtml(b.sign) || '—'}</td>
+        <td>
+          <input type="number" class="admin-price-input" value="${b.price != null ? b.price : ''}" placeholder="—" data-field="price">
+        </td>
+        <td>
+          <input type="text" class="admin-price-input" style="width:180px;" value="${escapeHtml(b.paymentLink || '')}" placeholder="${T.t('admin.paymentPlaceholder')}" data-field="paymentLink">
+          <span class="admin-save-note">${T.t('admin.saved')}</span>
+        </td>
+        <td>
+          <select class="admin-status-select" data-field="status">${statusOptionsHtml}</select>
+        </td>
+      </tr>`;
+    }).join('');
+
+    tbody.querySelectorAll('tr[data-id]').forEach(row => {
+      const bookingId = row.dataset.id;
+      const priceInput = row.querySelector('input[data-field="price"]');
+      const paymentLinkInput = row.querySelector('input[data-field="paymentLink"]');
+      const statusSelect = row.querySelector('select[data-field="status"]');
+      const note = row.querySelector('.admin-save-note');
+
+      const save = async (payload) => {
+        try {
+          await updateGuestBookingAdmin(bookingId, payload);
+          note.classList.add('show');
+          setTimeout(() => note.classList.remove('show'), 1500);
+        } catch (err) {
+          alert(T.t('admin.saveError') + err.message);
+        }
+      };
+
+      priceInput.addEventListener('change', () => {
+        const val = priceInput.value === '' ? null : Number(priceInput.value);
+        save({ price: val });
+      });
+      paymentLinkInput.addEventListener('change', () => {
+        save({ paymentLink: paymentLinkInput.value.trim() || null });
+      });
+      statusSelect.addEventListener('change', () => {
+        save({ status: statusSelect.value });
+      });
+    });
+  }
+
+  document.getElementById('guestExportExcelBtn').addEventListener('click', () => {
+    if (typeof XLSX === 'undefined') { alert(T.t('admin.loadError') + 'XLSX kutubxonasi yuklanmadi.'); return; }
+    const header = [
+      T.t('admin.thSent'), T.t('admin.thDateTime'), T.t('admin.thFlight'), T.t('admin.thDirection'),
+      T.t('admin.thAddress'), T.t('admin.thCar'), T.t('admin.thClient'),
+      T.t('admin.thPhone'), T.t('admin.thBaggage'), T.t('admin.thSign'), T.t('admin.thPrice'), T.t('admin.thPaymentLink'), T.t('admin.thStatus')
+    ];
+    const rows = currentFilteredGuestBookings.map(b => {
+      const dt = b.createdAt && b.createdAt.toDate ? b.createdAt.toDate().toLocaleString('uz-UZ') : '';
+      return [
+        dt, (b.date || '') + ' ' + (b.time || ''), b.flight || '', b.direction || '', b.address || '',
+        b.car || '', b.name || '', b.phone || '', b.baggage || '', b.sign || '',
+        b.price != null ? Number(b.price) : '', b.paymentLink || '', statusLabelFor(b.status || 'yuborildi')
+      ];
+    });
+    const ws = XLSX.utils.aoa_to_sheet([header, ...rows]);
+    ws['!cols'] = header.map(() => ({ wch: 18 }));
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, 'BoshSahifaBuyurtmalar');
+    XLSX.writeFile(wb, 'taxiairport-bosh-sahifa-buyurtmalar.xlsx');
   });
 
   // ================= MIJOZLAR & BONUSLAR =================
