@@ -198,6 +198,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"></script>
 <script src="firebase-config.js"></script>
 <script src="auth.js"></script>
+<script src="booking-check.js"></script>
 <script src="i18n.js"></script>
 <script src="theme.js"></script>
 <script>
@@ -219,7 +220,7 @@
       "member.sentAt": "Yuborilgan: ", "member.payBtn": "To'lash",
       "member.emptyBookings": "Hali buyurtmalar yo'q. \"Yangi buyurtma\" bo'limidan birinchi zayavkangizni yuboring.",
       "member.loadErrorPrefix": "Buyurtmalarni yuklashda xatolik: ",
-      "member.dateTimeInvalid": "Sana yoki vaqt formati noto'g'ri.", "member.sending": "Yuborilmoqda...", "member.bookingSuccess": "Buyurtma yuborildi! Bonusingiz yangilandi.",
+      "member.sending": "Yuborilmoqda...", "member.bookingSuccess": "Buyurtma yuborildi! Bonusingiz yangilandi.",
       "member.errorPrefix": "Xatolik: ", "member.saved": "Saqlandi!",
       "member.statusYuborildi": "Yuborildi", "member.statusTasdiqlandi": "Tasdiqlandi", "member.statusBajarildi": "Bajarildi", "member.statusBekor": "Bekor qilindi",
       "member.lockTitle": "Profilingiz to'liq emas",
@@ -246,7 +247,7 @@
       "member.sentAt": "Sent: ", "member.payBtn": "Pay",
       "member.emptyBookings": "No bookings yet. Send your first request from the \"New booking\" tab.",
       "member.loadErrorPrefix": "Error loading bookings: ",
-      "member.dateTimeInvalid": "Invalid date or time format.", "member.sending": "Sending...", "member.bookingSuccess": "Booking sent! Your bonus has been updated.",
+      "member.sending": "Sending...", "member.bookingSuccess": "Booking sent! Your bonus has been updated.",
       "member.errorPrefix": "Error: ", "member.saved": "Saved!",
       "member.statusYuborildi": "Submitted", "member.statusTasdiqlandi": "Confirmed", "member.statusBajarildi": "Completed", "member.statusBekor": "Cancelled",
       "member.lockTitle": "Your profile is incomplete",
@@ -273,7 +274,7 @@
       "member.sentAt": "Gönderildi: ", "member.payBtn": "Öde",
       "member.emptyBookings": "Henüz rezervasyon yok. \"Yeni rezervasyon\" sekmesinden ilk talebinizi gönderin.",
       "member.loadErrorPrefix": "Rezervasyonlar yüklenirken hata: ",
-      "member.dateTimeInvalid": "Tarih veya saat formatı hatalı.", "member.sending": "Gönderiliyor...", "member.bookingSuccess": "Rezervasyon gönderildi! Bonusunuz güncellendi.",
+      "member.sending": "Gönderiliyor...", "member.bookingSuccess": "Rezervasyon gönderildi! Bonusunuz güncellendi.",
       "member.errorPrefix": "Hata: ", "member.saved": "Kaydedildi!",
       "member.statusYuborildi": "Gönderildi", "member.statusTasdiqlandi": "Onaylandı", "member.statusBajarildi": "Tamamlandı", "member.statusBekor": "İptal edildi",
       "member.lockTitle": "Profiliniz eksik",
@@ -300,7 +301,7 @@
       "member.sentAt": "Отправлено: ", "member.payBtn": "Оплатить",
       "member.emptyBookings": "Заказов пока нет. Отправьте первую заявку во вкладке «Новый заказ».",
       "member.loadErrorPrefix": "Ошибка загрузки заказов: ",
-      "member.dateTimeInvalid": "Неверный формат даты или времени.", "member.sending": "Отправка...", "member.bookingSuccess": "Заказ отправлен! Ваш бонус обновлён.",
+      "member.sending": "Отправка...", "member.bookingSuccess": "Заказ отправлен! Ваш бонус обновлён.",
       "member.errorPrefix": "Ошибка: ", "member.saved": "Сохранено!",
       "member.statusYuborildi": "Отправлено", "member.statusTasdiqlandi": "Подтверждено", "member.statusBajarildi": "Выполнено", "member.statusBekor": "Отменено",
       "member.lockTitle": "Ваш профиль не заполнен полностью",
@@ -327,7 +328,7 @@
       "member.sentAt": "تم الإرسال: ", "member.payBtn": "الدفع",
       "member.emptyBookings": "لا توجد حجوزات بعد. أرسل طلبك الأول من تبويب \"حجز جديد\".",
       "member.loadErrorPrefix": "خطأ في تحميل الحجوزات: ",
-      "member.dateTimeInvalid": "صيغة التاريخ أو الوقت غير صحيحة.", "member.sending": "جارٍ الإرسال...", "member.bookingSuccess": "تم إرسال الحجز! تم تحديث رصيد مكافآتك.",
+      "member.sending": "جارٍ الإرسال...", "member.bookingSuccess": "تم إرسال الحجز! تم تحديث رصيد مكافآتك.",
       "member.errorPrefix": "خطأ: ", "member.saved": "تم الحفظ!",
       "member.statusYuborildi": "تم الإرسال", "member.statusTasdiqlandi": "تم التأكيد", "member.statusBajarildi": "تم التنفيذ", "member.statusBekor": "ملغى",
       "member.lockTitle": "ملفك الشخصي غير مكتمل",
@@ -464,8 +465,6 @@
     if (v.length >= 3) out += ':' + v.slice(2, 4);
     bkTimeEl.value = out;
   });
-  const DATE_RE = /^([0-2]\d|3[01])\/(0\d|1[0-2])\/20\d{2}$/;
-  const TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
 
   // ---------- Google Sheets'ga ham yozish (bosh sahifadagi mehmon formasi bilan bir xil manzil) ----------
   const SHEET_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbwzafZ8KHGoiouMK63TM0XOpCB87MtnZblVaMQyk50Db2p-zIoXMFZ4c2GX3OTW7WvfEw/exec";
@@ -500,11 +499,11 @@
 
     if (!bookingForm.reportValidity()) return;
 
-    if (!DATE_RE.test(bkDateEl.value) || !TIME_RE.test(bkTimeEl.value)) {
-      bookingStatus.textContent = T.t('member.dateTimeInvalid');
-      bookingStatus.className = 'form-status error';
-      return;
-    }
+    const phoneEl = document.getElementById('bkPhone');
+    if (!validateBookingForm({
+      dateEl: bkDateEl, timeEl: bkTimeEl, phoneEl: phoneEl,
+      statusEl: bookingStatus, statusClass: 'form-status', lang: T.getLang()
+    })) return;
 
     const payload = {
       name: document.getElementById('bkName').value,
@@ -515,7 +514,7 @@
       time: bkTimeEl.value,
       baggage: document.getElementById('bkBaggage').value,
       car: document.getElementById('bkCar').value,
-      phone: document.getElementById('bkPhone').value,
+      phone: phoneEl.value.trim(),
       sign: document.getElementById('bkSign').value,
       accountType: currentAccountType,
       company: currentAccountType === 'legal' ? ((latestProfile && latestProfile.companyName) || '') : ''

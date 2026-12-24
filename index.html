@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
 <script src="theme.js" defer></script>
+<script src="booking-check.js"></script>
 <style>
   :root{
     /* Standart (kun/light) rejim — sahifa har safar shu rejimdan boshlanadi */
@@ -184,7 +185,7 @@
   @keyframes float-y{0%,100%{transform:translateY(0);} 50%{transform:translateY(-10px);}}
 
   /* ---------- Quick booking widget ---------- */
-  .quick-book{position:relative; z-index:6; margin-top:-8px;}
+  .quick-book{position:relative; z-index:6; margin-top:-8px; scroll-margin-top:122px;} /* tepadagi qotirilgan menyu formani yopib qo'ymasin */
   .quick-book-inner{background:var(--panel); border:1px solid var(--border); border-radius:22px; padding:26px 28px; box-shadow:var(--shadow); overflow:hidden;}
   .quick-book-head{display:flex; align-items:center; gap:10px; margin-bottom:18px; font-weight:700; font-size:15px; color:var(--gold-text);}
   .quick-book-form{display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:16px;}
@@ -599,7 +600,7 @@
       <h1 data-i18n="hero.title">Aeroportga <span>ishonchli</span> va qulay yo'l</h1>
       <p data-i18n="hero.desc">Parvozingizni kuzatamiz, vaqtida kutib olamiz. Tekshirilgan mashinalar, professional haydovchilar va fiksirlangan narxlar — barchasi bir joyda.</p>
       <div class="hero-cta">
-        <a href="#booking" class="btn btn-gold" data-i18n="hero.ctaOrder">Hoziroq buyurtma bering</a>
+        <a href="#quick-book" class="btn btn-gold" data-i18n="hero.ctaOrder">Hoziroq buyurtma bering</a>
         <a href="tel:+998331402801" class="btn btn-outline" data-i18n="hero.ctaCall">📞 Qo'ng'iroq qilish</a>
       </div>
       <div class="trust-row">
@@ -1164,7 +1165,7 @@
           <li><a href="#services" data-i18n="services.c1title">Aeroportdan olib ketish</a></li>
           <li><a href="#services" data-i18n="services.c2title">Aeroportga eltish</a></li>
           <li><a href="#fleet" data-i18n="footer.vipLink">VIP kutib olish</a></li>
-          <li><a href="#booking" data-i18n="nav.orderBtn">Buyurtma berish</a></li>
+          <li><a href="#quick-book" data-i18n="nav.orderBtn">Buyurtma berish</a></li>
         </ul>
       </div>
       <div>
@@ -1228,8 +1229,7 @@
       "qb.divider": "yoki to'g'ridan-to'g'ri bog'laning", "qb.telegramBtn": "Telegramdan yozish", "qb.whatsappBtn": "WhatsAppdan yozish",
       "qb.statusNotConnected": "⚠️ Onlayn qabul hali ulanmagan. Iltimos, pastdagi Telegram yoki WhatsApp orqali yozing.",
       "qb.statusSuccess": "✅ Zayavkangiz qabul qilindi! Tez orada bog'lanamiz.",
-      "qb.statusError": "❌ Xatolik yuz berdi. Iltimos, Telegram yoki WhatsApp orqali yozing.",
-      "qb.statusInvalidFormat": "⚠️ Sana yoki vaqt formati noto'g'ri kiritildi.",
+      "qb.statusError": "❌ Zayavkangiz bizga yetib kelgani tasdiqlanmadi. Qayta yuboring yoki pastdagi Telegram, WhatsApp orqali yozing.",
       "stats.s1": "Uzluksiz xizmat", "stats.s2": "Mashina toifasi", "stats.s3": "Nazoratdan o'tgan haydovchilar",
       "stats.s4": "Belgilangan narx", "stats.fixLabel": "Fix",
       "services.eyebrow": "Xizmatlarimiz", "services.title": "Sizga kerakli barcha xizmatlar",
@@ -1319,8 +1319,7 @@
       "qb.divider": "or contact us directly", "qb.telegramBtn": "Message on Telegram", "qb.whatsappBtn": "Message on WhatsApp",
       "qb.statusNotConnected": "⚠️ Online booking isn't connected yet. Please message us on Telegram or WhatsApp below.",
       "qb.statusSuccess": "✅ Your request has been received! We'll contact you shortly.",
-      "qb.statusError": "❌ Something went wrong. Please message us on Telegram or WhatsApp.",
-      "qb.statusInvalidFormat": "⚠️ The date or time format is invalid.",
+      "qb.statusError": "❌ We could not confirm that your request reached us. Please send it again or message us on Telegram or WhatsApp below.",
       "stats.s1": "Round-the-clock service", "stats.s2": "Car categories", "stats.s3": "Vetted drivers",
       "stats.s4": "Fixed price", "stats.fixLabel": "Fix",
       "services.eyebrow": "Our Services", "services.title": "Everything you need, covered",
@@ -1410,8 +1409,7 @@
       "qb.divider": "veya doğrudan iletişime geçin", "qb.telegramBtn": "Telegram'dan yazın", "qb.whatsappBtn": "WhatsApp'tan yazın",
       "qb.statusNotConnected": "⚠️ Online rezervasyon henüz bağlı değil. Lütfen aşağıdan Telegram veya WhatsApp ile yazın.",
       "qb.statusSuccess": "✅ Talebiniz alındı! Kısa süre içinde sizinle iletişime geçeceğiz.",
-      "qb.statusError": "❌ Bir hata oluştu. Lütfen Telegram veya WhatsApp üzerinden yazın.",
-      "qb.statusInvalidFormat": "⚠️ Tarih veya saat formatı geçersiz.",
+      "qb.statusError": "❌ Talebinizin bize ulaştığı doğrulanamadı. Lütfen tekrar gönderin veya aşağıdan Telegram ya da WhatsApp ile yazın.",
       "stats.s1": "Kesintisiz hizmet", "stats.s2": "Araç kategorisi", "stats.s3": "Kontrolden geçmiş şoförler",
       "stats.s4": "Sabit fiyat", "stats.fixLabel": "Sabit",
       "services.eyebrow": "Hizmetlerimiz", "services.title": "İhtiyacınız olan her şey",
@@ -1501,8 +1499,7 @@
       "qb.divider": "или свяжитесь напрямую", "qb.telegramBtn": "Написать в Telegram", "qb.whatsappBtn": "Написать в WhatsApp",
       "qb.statusNotConnected": "⚠️ Онлайн-приём заявок ещё не подключён. Напишите нам в Telegram или WhatsApp ниже.",
       "qb.statusSuccess": "✅ Ваша заявка принята! Скоро свяжемся с вами.",
-      "qb.statusError": "❌ Произошла ошибка. Пожалуйста, напишите в Telegram или WhatsApp.",
-      "qb.statusInvalidFormat": "⚠️ Неверный формат даты или времени.",
+      "qb.statusError": "❌ Не удалось подтвердить, что заявка дошла до нас. Отправьте её ещё раз или напишите в Telegram или WhatsApp ниже.",
       "stats.s1": "Круглосуточная работа", "stats.s2": "Класса автомобилей", "stats.s3": "Проверенных водителей",
       "stats.s4": "Фиксированная цена", "stats.fixLabel": "Fix",
       "services.eyebrow": "Наши услуги", "services.title": "Всё, что вам нужно",
@@ -1592,8 +1589,7 @@
       "qb.divider": "أو تواصل معنا مباشرة", "qb.telegramBtn": "راسلنا عبر تيليجرام", "qb.whatsappBtn": "راسلنا عبر واتساب",
       "qb.statusNotConnected": "⚠️ الحجز الإلكتروني غير مفعّل بعد. يرجى مراسلتنا عبر تيليجرام أو واتساب أدناه.",
       "qb.statusSuccess": "✅ تم استلام طلبك! سنتواصل معك قريبًا.",
-      "qb.statusError": "❌ حدث خطأ ما. يرجى مراسلتنا عبر تيليجرام أو واتساب.",
-      "qb.statusInvalidFormat": "⚠️ تنسيق التاريخ أو الوقت غير صحيح.",
+      "qb.statusError": "❌ لم نتمكن من تأكيد وصول طلبك إلينا. يرجى إرساله مرة أخرى أو مراسلتنا عبر تيليجرام أو واتساب أدناه.",
       "stats.s1": "خدمة على مدار الساعة", "stats.s2": "فئات السيارات", "stats.s3": "سائقون تم فحصهم",
       "stats.s4": "سعر ثابت", "stats.fixLabel": "ثابت",
       "services.eyebrow": "خدماتنا", "services.title": "كل ما تحتاجه في مكان واحد",
@@ -2036,9 +2032,6 @@
     });
   }
 
-  const DATE_RE = /^([0-2]\d|3[01])\/(0\d|1[0-2])\/20\d{2}$/;
-  const TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
-
   // TODO: Google Apps Script'da "Web App" sifatida deploy qilingan
   // Google Sheets endpoint havolasini shu yerga qo'ying.
   const SHEET_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbwzafZ8KHGoiouMK63TM0XOpCB87MtnZblVaMQyk50Db2p-zIoXMFZ4c2GX3OTW7WvfEw/exec";
@@ -2047,15 +2040,47 @@
   const qbStatus = document.getElementById('qbStatus');
   const qbSubmit = document.getElementById('qbSubmit');
 
+  const CONFIRM_TIMEOUT_MS = 15000;
+  let lastOrder = null; // hali tasdiqlanmagan oxirgi zayavka
+
+  // Zayavkani admin bazasiga (Firestore) va Google Sheets'ga yuboradi.
+  // Sheets javobini o'qib bo'lmaydi (no-cors), shuning uchun "qabul qilindi" faqat
+  // baza yozuvni tasdiqlaganda (order.saved) ko'rsatiladi.
+  // Mijoz xatodan keyin o'sha zayavkani qayta yuborsa, yetib borgan qismi takrorlanmaydi.
+  function sendGuestOrder(payload) {
+    const key = JSON.stringify(payload);
+    if (!lastOrder || lastOrder.key !== key) {
+      lastOrder = { key: key, saved: null, sheetSent: false };
+    }
+    const order = lastOrder;
+
+    if (!order.saved) {
+      // async: Firebase yuklanmagan bo'lsa ham xato shu yerda ushlanadi
+      order.saved = (async () => submitGuestBooking(payload))();
+      order.saved.catch(() => { order.saved = null; });
+    }
+
+    if (!order.sheetSent) {
+      order.sheetSent = true;
+      fetch(SHEET_ENDPOINT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: key
+      }).catch(() => { order.sheetSent = false; });
+    }
+    return { saved: order.saved, ref: order };
+  }
+
   quickBookForm.addEventListener('submit', (e) => {
     e.preventDefault();
     if (!quickBookForm.reportValidity()) return;
 
-    if (!DATE_RE.test(qbDateEl.value) || !TIME_RE.test(qbTimeEl.value)) {
-      qbStatus.textContent = TRANSLATIONS[currentLang]['qb.statusInvalidFormat'];
-      qbStatus.className = 'qb-status error';
-      return;
-    }
+    const phoneEl = document.getElementById('qbPhone');
+    if (!validateBookingForm({
+      dateEl: qbDateEl, timeEl: qbTimeEl, phoneEl: phoneEl,
+      statusEl: qbStatus, statusClass: 'qb-status', lang: currentLang
+    })) return;
 
     if (!SHEET_ENDPOINT_URL || SHEET_ENDPOINT_URL.indexOf('PASTE_YOUR') === 0) {
       qbStatus.textContent = TRANSLATIONS[currentLang]['qb.statusNotConnected'];
@@ -2072,7 +2097,7 @@
       time: qbTimeEl.value,
       baggage: document.getElementById('qbBaggage').value,
       car: document.getElementById('qbCar').value,
-      phone: document.getElementById('qbPhone').value,
+      phone: phoneEl.value.trim(),
       sign: qbSignEl.value
     };
 
@@ -2081,19 +2106,13 @@
     qbStatus.textContent = "";
     qbStatus.className = 'qb-status';
 
-    // Admin panelda "Bosh sahifa buyurtmalar tarixi" bo'limida ko'rinishi uchun
-    // Firestore'ga ham yozamiz — bu asosiy (Sheets/Telegram) yuborishga bog'liq
-    // emas va uni to'xtatmaydi, shuning uchun xatolik chiqsa ham jim o'tkazamiz.
-    try {
-      submitGuestBooking(payload).catch(() => {});
-    } catch (e) {}
-
-    fetch(SHEET_ENDPOINT_URL, {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(payload)
-    }).then(() => {
+    const { saved, ref } = sendGuestOrder(payload);
+    let confirmed = false;
+    const onConfirmed = () => {
+      // Mijoz bu orada boshqa zayavka yuborgan bo'lsa, eskisining tasdig'i uning xabariga tegmaydi.
+      if (confirmed || lastOrder !== ref) return;
+      confirmed = true;
+      lastOrder = null;
       qbStatus.textContent = TRANSLATIONS[currentLang]['qb.statusSuccess'];
       qbStatus.className = 'qb-status success';
       if (typeof gtag === 'function') {
@@ -2104,7 +2123,14 @@
       }
       quickBookForm.reset();
       toggleFlightField();
-    }).catch(() => {
+    };
+
+    // Internet uzilsa Firestore xato bermaydi, cheksiz kutadi — shuning uchun vaqt chegarasi bor.
+    // Tasdiq kechikib kelsa ham mijoz "qabul qilindi"ni ko'radi.
+    saved.then(onConfirmed, () => {});
+    const timeout = new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), CONFIRM_TIMEOUT_MS));
+    Promise.race([saved, timeout]).catch(() => {
+      if (confirmed) return;
       qbStatus.textContent = TRANSLATIONS[currentLang]['qb.statusError'];
       qbStatus.className = 'qb-status error';
     }).finally(() => {
