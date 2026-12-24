@@ -136,9 +136,15 @@ async function createBooking(uid, email, accountType, payload) {
   // Har bir buyurtma uchun sodiqlik bonusi qo'shamiz.
   // set(..., {merge:true}) ishlatilyapti — agar profil hujjati (users/{uid})
   // biror sababdan mavjud bo'lmasa ham xatolik bermay, avtomatik yaratadi.
-  await db.collection('users').doc(uid).set({
-    bonus: firebase.firestore.FieldValue.increment(BONUS_PER_BOOKING)
-  }, { merge: true });
+  // Buyurtma shu paytgacha saqlangan: bonus yozilmasa ham xato qaytarmaymiz, aks holda
+  // mijoz xato ko'rib qayta yuboradi va zayavka Google Sheets'ga bormay qoladi.
+  try {
+    await db.collection('users').doc(uid).set({
+      bonus: firebase.firestore.FieldValue.increment(BONUS_PER_BOOKING)
+    }, { merge: true });
+  } catch (e) {
+    console.error('Bonus yozilmadi:', e);
+  }
 }
 
 async function getUserBookings(uid) {
