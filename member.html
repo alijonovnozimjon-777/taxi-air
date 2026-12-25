@@ -527,6 +527,7 @@
     try {
       await createBooking(currentUser.uid, currentUser.email, currentAccountType, payload);
       sendToSheet(payload);
+      sendToApp(payload, { directionEl: bkDirectionEl, signEl: document.getElementById('bkSign') });
       bookingStatus.textContent = T.t('member.bookingSuccess');
       bookingStatus.className = 'form-status success';
       bookingForm.reset();
