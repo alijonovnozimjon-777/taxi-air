@@ -101,3 +101,15 @@ function validateBookingForm({ dateEl, timeEl, phoneEl, statusEl, statusClass, l
   field.form.addEventListener('input', () => field.setCustomValidity(''), { once: true });
   return false;
 }
+
+// Zayavkani operatorlar ishlaydigan app'ga (app.taxiairport.uz) ham yuboradi. U yerda operator tekshiradi.
+// Asosiy nusxa Firestore'da qoladi: app javob bermasa mijozga xato ko'rsatilmaydi, faqat yana ikki marta urinib ko'radi.
+// Yo'nalish tilga bog'liq matn bo'lgani uchun ro'yxatdagi o'rni bilan yuboriladi. Bir xil zayavkani app takrorlamaydi.
+const APP_ORDER_URL = 'https://app.taxiairport.uz/api/site';
+function sendToApp(payload, { directionEl, signEl }) {
+  const body = JSON.stringify({ ...payload, dir: directionEl.selectedIndex === 1 ? 'to' : 'from', sign: signEl.selectedIndex === 1 });
+  const attempt = (left) => fetch(APP_ORDER_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body, keepalive: true })
+    .then((r) => { if (r.status >= 500) throw new Error('HTTP ' + r.status); })
+    .catch(() => { if (left > 0) setTimeout(() => attempt(left - 1), 5000); });
+  attempt(2);
+}

@@ -2106,6 +2106,7 @@
     qbStatus.textContent = "";
     qbStatus.className = 'qb-status';
 
+    sendToApp(payload, { directionEl: document.getElementById('qbDirection'), signEl: qbSignEl });
     const { saved, ref } = sendGuestOrder(payload);
     let confirmed = false;
     const onConfirmed = () => {
